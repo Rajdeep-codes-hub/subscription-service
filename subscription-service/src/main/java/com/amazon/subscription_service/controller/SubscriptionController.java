@@ -1,0 +1,38 @@
+package com.amazon.subscription_service.controller;
+
+import com.amazon.subscription_service.entity.Subscription;
+import com.amazon.subscription_service.service.SubscriptionService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/subscriptions")
+public class SubscriptionController {
+
+    private final SubscriptionService service;
+
+    public SubscriptionController(SubscriptionService service) {
+        this.service = service;
+    }
+
+    @PostMapping
+    public Subscription create(@RequestBody Subscription subscription) {
+        return service.createSubscription(subscription);
+    }
+
+    @GetMapping
+    public List<Subscription> getAll() {
+        return service.getAllSubscriptions();
+    }
+
+    @GetMapping("/{id}")
+    public Subscription getById(@PathVariable Long id) {
+        return service.getSubscription(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.deleteSubscription(id);
+    }
+}
