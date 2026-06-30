@@ -30,4 +30,12 @@ public class SubscriptionService {
     public void deleteSubscription(Long id) {
         repository.deleteById(id);
     }
+    public Subscription update(long id,Subscription S){
+        Subscription temp=repository.findById(id).orElseThrow();
+        temp.setUserName(S.getUserName());
+        temp.setPlan(S.getPlan());
+        temp.setPrice(S.getPrice());
+
+        return repository.save(temp);
+    }
 }

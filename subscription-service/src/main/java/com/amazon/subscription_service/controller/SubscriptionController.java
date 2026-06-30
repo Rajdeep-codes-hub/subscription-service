@@ -35,4 +35,9 @@ public class SubscriptionController {
     public void delete(@PathVariable Long id) {
         service.deleteSubscription(id);
     }
+    @PutMapping("/{id}")
+    public Subscription update(@PathVariable long id,@RequestBody Subscription s){
+        return service.update(id,s);
+
+    }
 }
