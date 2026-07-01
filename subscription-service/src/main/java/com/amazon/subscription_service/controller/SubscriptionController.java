@@ -15,6 +15,8 @@ public class SubscriptionController {
     public SubscriptionController(SubscriptionService service) {
         this.service = service;
     }
+    //we can use autowired here instead
+
 
     @PostMapping
     public Subscription create(@RequestBody Subscription subscription) {
@@ -38,6 +40,18 @@ public class SubscriptionController {
     @PutMapping("/{id}")
     public Subscription update(@PathVariable long id,@RequestBody Subscription s){
         return service.update(id,s);
+
+    }
+    @PutMapping("/{id}/cancel")
+    public Subscription cancelSubscription(@PathVariable Long id) {
+
+        return service.cancelSubscription(id);
+
+    }
+    @PutMapping("/{id}/upgrade")
+    public Subscription upgradeSubscription(@PathVariable Long id) {
+
+        return service.upgradeSubscription(id);
 
     }
 }

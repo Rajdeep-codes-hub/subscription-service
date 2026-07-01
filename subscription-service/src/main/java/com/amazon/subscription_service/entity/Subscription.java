@@ -15,15 +15,17 @@ public class Subscription {
     private String plan;
 
     private Double price;
+    private String status;
 
     public Subscription() {
     }
 
-    public Subscription(Long id, String userName, String plan, Double price) {
+    public Subscription(Long id, String userName, String plan, Double price,String stat) {
         this.id = id;
         this.userName = userName;
         this.plan = plan;
         this.price = price;
+        this.status=stat;
     }
 
     public Long getId() {
@@ -56,5 +58,12 @@ public class Subscription {
 
     public void setPrice(Double price) {
         this.price = price;
+    }
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

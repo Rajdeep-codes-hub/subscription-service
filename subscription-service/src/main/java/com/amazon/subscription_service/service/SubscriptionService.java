@@ -28,6 +28,7 @@ public class SubscriptionService {
     }
 
     public void deleteSubscription(Long id) {
+
         repository.deleteById(id);
     }
     public Subscription update(long id,Subscription S){
@@ -38,4 +39,40 @@ public class SubscriptionService {
 
         return repository.save(temp);
     }
+    public Subscription cancelSubscription(Long id) {
+
+        Subscription subscription =
+                repository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException("Subscription not found"));
+
+        subscription.setStatus("CANCELLED");
+
+        return repository.save(subscription);
+    }
+    public Subscription upgradeSubscription(Long id) {
+
+        Subscription subscription = repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Subscription not found"));
+
+        if (subscription.getPlan().equalsIgnoreCase("Basic")) {
+
+            subscription.setPlan("Standard");
+            subscription.setPrice(499.0);
+
+        } else if (subscription.getPlan().equalsIgnoreCase("Standard")) {
+
+            subscription.setPlan("Premium");
+            subscription.setPrice(799.0);
+
+        } else {
+
+            throw new RuntimeException("Already on the highest plan.");
+
+        }
+
+        return repository.save(subscription);
+    }
+
 }
